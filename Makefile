@@ -1,4 +1,4 @@
-.PHONY: install dev infra api worker ingest test lint eval
+.PHONY: install dev infra api worker ingest test lint eval ui-install ui-dev ui-build
 
 install:
 	python3 -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -e ".[dev]"
@@ -26,3 +26,12 @@ lint:
 
 eval:
 	.venv/bin/python evals/run_rca_eval.py && .venv/bin/python evals/run_retrieval_eval.py
+
+ui-install:
+	cd ui && npm install
+
+ui-dev:            # Vite dev server on :5173, proxies API calls to :8000 (run `make api` too)
+	cd ui && npm run dev
+
+ui-build:          # production build into ui/dist, served by FastAPI at http://localhost:8000
+	cd ui && npm run build

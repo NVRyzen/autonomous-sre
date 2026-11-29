@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 
 import structlog
 
@@ -23,6 +24,7 @@ class IncidentRecord:
     report: IncidentReport | None = None
     error: str | None = None
     actions: dict[str, RemediationAction] = field(default_factory=dict)
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
 class IncidentService:

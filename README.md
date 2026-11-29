@@ -67,7 +67,30 @@ make eval               # RCA accuracy + retrieval Recall@5
 make api                # http://localhost:8000/docs
 ```
 
-Investigate a simulated incident:
+## Web UI
+
+A React + TypeScript console in `ui/` for running and reviewing investigations:
+
+* **Incidents:** a live list of incidents with severity, status, root cause, confidence and
+  pending approvals.
+* **Incident detail:** the root cause with confidence and the supporting and contradicting
+  evidence, ranked hypotheses, evidence filterable by source, related postmortems and
+  runbooks, and the agent timeline. Proposed remediation actions can be approved or rejected
+  here (with approver name and role), and the report can be downloaded as Markdown.
+* **New incident:** replay any of the simulated scenarios with one click, or send a custom alert.
+* **Audit log:** every remediation event, with a hash-chain integrity check.
+
+```bash
+make ui-install
+make api        # terminal 1: API on :8000
+make ui-dev     # terminal 2: http://localhost:5173 (hot reload, proxies to the API)
+
+make ui-build   # or build once: the API then serves the UI at http://localhost:8000
+```
+
+In VS Code, the **API + UI** launch configuration starts both servers.
+
+Investigate a simulated incident from the command line:
 
 ```bash
 curl -s localhost:8000/incidents/sync -H 'content-type: application/json' \
@@ -130,4 +153,5 @@ src/sre/
 knowledge/       postmortems, runbooks, architecture docs (RAG corpus)
 evals/           incident scenarios, RCA + retrieval eval harnesses
 tests/           pytest suite
+ui/              React + TypeScript web console (Vite)
 ```

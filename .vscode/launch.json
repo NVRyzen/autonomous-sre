@@ -2,6 +2,15 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "UI (Vite dev server)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/ui",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "console": "integratedTerminal"
+    },
+    {
       "name": "API (uvicorn, reload)",
       "type": "debugpy",
       "request": "launch",
@@ -46,5 +55,8 @@
       "module": "pytest",
       "args": ["${file}", "-q"]
     }
+  ],
+  "compounds": [
+    { "name": "API + UI", "configurations": ["API (uvicorn, reload)", "UI (Vite dev server)"] }
   ]
 }
