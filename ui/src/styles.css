@@ -238,7 +238,8 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .rc-conf { text-align: right; flex-shrink: 0; }
 .rc-num { font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 
-.bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px;
+           overflow-wrap: anywhere; }
 .bullets.ok li::marker { color: var(--ok); }
 .bullets.bad li::marker { color: var(--bad); }
 
