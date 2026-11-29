@@ -1,0 +1,324 @@
+{
+  "name": "checkout_db_pool_exhaustion",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "Checkout's DB connection pool is exhausted after a traffic-driven query slowdown.",
+  "alert": {
+    "service": "checkout",
+    "title": "Checkout p99 latency > 5s",
+    "severity": "sev1"
+  },
+  "metrics": {
+    "checkout": {
+      "p99_latency_ms": {
+        "baseline": 220,
+        "current": 6400
+      },
+      "error_rate": {
+        "baseline": 0.4,
+        "current": 9.5
+      },
+      "db_connections_in_use": {
+        "baseline": 40,
+        "current": 100
+      }
+    },
+    "postgres-orders": {
+      "cpu_utilization": {
+        "baseline": 35,
+        "current": 58
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "checkout",
+      "level": "ERROR",
+      "message": "HikariPool-1 - Connection is not available, request timed out after 30000ms (timeout acquiring connection)",
+      "count": 812
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0007",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0008",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0009",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0010",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0011",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /checkout",
+          "duration_ms": 30010,
+          "error": true,
+          "error_message": "upstream timeout"
+        },
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 30002,
+          "error": true,
+          "error_message": "pool exhausted"
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "service": "catalog",
+      "version": "v8.1.2",
+      "previous_version": "v8.1.1",
+      "minutes_ago": 35,
+      "change_summary": "update product card copy"
+    }
+  ],
+  "ground_truth": {
+    "service": "checkout",
+    "category": "db_pool_exhausted"
+  }
+}

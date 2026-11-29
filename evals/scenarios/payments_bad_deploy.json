@@ -1,0 +1,295 @@
+{
+  "name": "payments_bad_deploy",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "A payments release throws NPEs on refunds.",
+  "alert": {
+    "service": "checkout",
+    "title": "Checkout 5xx error rate > 5%",
+    "severity": "sev1"
+  },
+  "metrics": {
+    "checkout": {
+      "error_rate": {
+        "baseline": 0.3,
+        "current": 7.8
+      }
+    },
+    "payments": {
+      "error_rate": {
+        "baseline": 0.2,
+        "current": 22.0
+      },
+      "p99_latency_ms": {
+        "baseline": 120,
+        "current": 140
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "checkout",
+      "level": "ERROR",
+      "message": "payment authorization failed: upstream returned 500",
+      "count": 640
+    },
+    {
+      "service": "payments",
+      "level": "ERROR",
+      "message": "java.lang.NullPointerException at RefundCalculator.applyPromo(RefundCalculator.java:88)",
+      "count": 655
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0007",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0008",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0009",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 180,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Authorize",
+          "duration_ms": 90,
+          "error": true,
+          "error_message": "NullPointerException in RefundCalculator.applyPromo"
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "service": "payments",
+      "version": "v2.4.0",
+      "previous_version": "v2.3.7",
+      "minutes_ago": 12,
+      "change_summary": "promo-aware refund calculation"
+    },
+    {
+      "service": "catalog",
+      "version": "v8.1.2",
+      "previous_version": "v8.1.1",
+      "minutes_ago": 50,
+      "change_summary": "copy changes"
+    }
+  ],
+  "ground_truth": {
+    "service": "payments",
+    "category": "bad_deployment"
+  }
+}

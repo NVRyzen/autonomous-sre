@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "install", "type": "shell", "command": "make install" },
+    { "label": "infra: up", "type": "shell", "command": "docker compose up -d" },
+    { "label": "infra: down", "type": "shell", "command": "docker compose down" },
+    { "label": "test", "type": "shell", "command": "make test", "group": { "kind": "test", "isDefault": true } },
+    { "label": "lint", "type": "shell", "command": "make lint" },
+    { "label": "eval", "type": "shell", "command": "make eval" },
+    { "label": "ingest knowledge into Qdrant", "type": "shell", "command": "make ingest" }
+  ]
+}

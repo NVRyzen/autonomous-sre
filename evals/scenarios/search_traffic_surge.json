@@ -1,0 +1,183 @@
+{
+  "name": "search_traffic_surge",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "A marketing push triples search traffic beyond provisioned capacity.",
+  "alert": {
+    "service": "catalog",
+    "title": "Catalog search latency high",
+    "severity": "sev3"
+  },
+  "metrics": {
+    "catalog": {
+      "p99_latency_ms": {
+        "baseline": 300,
+        "current": 4100
+      }
+    },
+    "search": {
+      "requests_per_sec": {
+        "baseline": 800,
+        "current": 3400
+      },
+      "cpu_utilization": {
+        "baseline": 40,
+        "current": 97
+      },
+      "p99_latency_ms": {
+        "baseline": 120,
+        "current": 3900
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "search",
+      "level": "ERROR",
+      "message": "request queue full, rejecting query",
+      "count": 900
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "catalog",
+          "operation": "Search",
+          "duration_ms": 4000,
+          "error": true,
+          "error_message": "deadline exceeded"
+        },
+        {
+          "service": "search",
+          "operation": "Query",
+          "duration_ms": 3950,
+          "error": true,
+          "error_message": "request queue full"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "catalog",
+          "operation": "Search",
+          "duration_ms": 4000,
+          "error": true,
+          "error_message": "deadline exceeded"
+        },
+        {
+          "service": "search",
+          "operation": "Query",
+          "duration_ms": 3950,
+          "error": true,
+          "error_message": "request queue full"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "catalog",
+          "operation": "Search",
+          "duration_ms": 4000,
+          "error": true,
+          "error_message": "deadline exceeded"
+        },
+        {
+          "service": "search",
+          "operation": "Query",
+          "duration_ms": 3950,
+          "error": true,
+          "error_message": "request queue full"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "catalog",
+          "operation": "Search",
+          "duration_ms": 4000,
+          "error": true,
+          "error_message": "deadline exceeded"
+        },
+        {
+          "service": "search",
+          "operation": "Query",
+          "duration_ms": 3950,
+          "error": true,
+          "error_message": "request queue full"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "catalog",
+          "operation": "Search",
+          "duration_ms": 4000,
+          "error": true,
+          "error_message": "deadline exceeded"
+        },
+        {
+          "service": "search",
+          "operation": "Query",
+          "duration_ms": 3950,
+          "error": true,
+          "error_message": "request queue full"
+        }
+      ]
+    }
+  ],
+  "deployments": [],
+  "ground_truth": {
+    "service": "search",
+    "category": "traffic_surge"
+  }
+}

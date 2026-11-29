@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (uvicorn, reload)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["sre.api.app:app", "--reload", "--port", "8000"],
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true
+    },
+    {
+      "name": "Kafka worker",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sre.events.worker",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "RCA eval (all scenarios)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/evals/run_rca_eval.py",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Retrieval eval (Recall@5)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/evals/run_retrieval_eval.py",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "MCP server: prometheus",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sre.mcp_servers.servers",
+      "args": ["prometheus"],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Pytest: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"]
+    }
+  ]
+}

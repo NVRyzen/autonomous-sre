@@ -1,0 +1,379 @@
+{
+  "name": "auth_cert_expired",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "The auth service's mTLS certificate expired.",
+  "alert": {
+    "service": "api-gateway",
+    "title": "Login failures spike",
+    "severity": "sev1"
+  },
+  "metrics": {
+    "api-gateway": {
+      "error_rate": {
+        "baseline": 0.5,
+        "current": 31.0
+      }
+    },
+    "auth": {
+      "error_rate": {
+        "baseline": 0.1,
+        "current": 98.0
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "auth",
+      "level": "ERROR",
+      "message": "tls handshake error: x509: certificate has expired or is not yet valid",
+      "count": 4100
+    },
+    {
+      "service": "api-gateway",
+      "level": "ERROR",
+      "message": "auth upstream 503 service unavailable",
+      "count": 3900
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0007",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0008",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0009",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0010",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0011",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0012",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0013",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0014",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "POST /login",
+          "duration_ms": 12,
+          "error": true,
+          "error_message": "503 service unavailable"
+        },
+        {
+          "service": "auth",
+          "operation": "TLS handshake",
+          "duration_ms": 3,
+          "error": true,
+          "error_message": "x509: certificate has expired"
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "service": "api-gateway",
+      "version": "v3.0.9",
+      "previous_version": "v3.0.8",
+      "minutes_ago": 70,
+      "change_summary": "bump nginx"
+    }
+  ],
+  "ground_truth": {
+    "service": "auth",
+    "category": "cert_expired"
+  }
+}

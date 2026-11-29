@@ -1,0 +1,241 @@
+{
+  "name": "catalog_bad_config",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "A feature-flag config push points catalog at a nonexistent search endpoint property.",
+  "alert": {
+    "service": "api-gateway",
+    "title": "Product pages returning 500",
+    "severity": "sev2"
+  },
+  "metrics": {
+    "api-gateway": {
+      "error_rate": {
+        "baseline": 0.5,
+        "current": 6.0
+      }
+    },
+    "catalog": {
+      "error_rate": {
+        "baseline": 0.2,
+        "current": 41.0
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "invalid configuration: unknown property 'search.v2.endpoint'",
+      "count": 2200
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0007",
+      "spans": [
+        {
+          "service": "api-gateway",
+          "operation": "GET /product",
+          "duration_ms": 8,
+          "error": true,
+          "error_message": "500"
+        },
+        {
+          "service": "catalog",
+          "operation": "GetProduct",
+          "duration_ms": 5,
+          "error": true,
+          "error_message": "invalid configuration: unknown property"
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "service": "catalog",
+      "kind": "config",
+      "version": "cfg-412",
+      "previous_version": "cfg-411",
+      "minutes_ago": 8,
+      "change_summary": "enable feature flag search_v2"
+    }
+  ],
+  "ground_truth": {
+    "service": "catalog",
+    "category": "bad_config"
+  }
+}

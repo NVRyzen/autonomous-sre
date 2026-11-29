@@ -1,0 +1,214 @@
+{
+  "name": "inventory_memory_leak",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "Inventory leaks memory in a cache and gets OOM-killed repeatedly.",
+  "alert": {
+    "service": "checkout",
+    "title": "Checkout stock reservation failures",
+    "severity": "sev2"
+  },
+  "metrics": {
+    "checkout": {
+      "error_rate": {
+        "baseline": 0.3,
+        "current": 2.9
+      }
+    },
+    "inventory": {
+      "memory_bytes": {
+        "baseline": 900000000.0,
+        "current": 3900000000.0
+      },
+      "restarts": {
+        "baseline": 0.1,
+        "current": 7
+      },
+      "error_rate": {
+        "baseline": 0.1,
+        "current": 4.2
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "inventory",
+      "level": "ERROR",
+      "message": "Container killed: OOMKilled (memory limit 4Gi)",
+      "count": 7
+    },
+    {
+      "service": "inventory",
+      "level": "ERROR",
+      "message": "java.lang.OutOfMemoryError: Java heap space",
+      "count": 9
+    },
+    {
+      "service": "checkout",
+      "level": "ERROR",
+      "message": "reserveStock failed: connection reset by peer",
+      "count": 120
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "ReserveStock",
+          "duration_ms": 2100,
+          "error": true,
+          "error_message": "connection reset"
+        },
+        {
+          "service": "inventory",
+          "operation": "Reserve",
+          "duration_ms": 2050,
+          "error": true,
+          "error_message": "OutOfMemoryError: Java heap space"
+        }
+      ]
+    }
+  ],
+  "deployments": [],
+  "ground_truth": {
+    "service": "inventory",
+    "category": "memory_leak"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "name": "orders_db_lock_contention",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "A long-running migration holds locks on the orders table.",
+  "alert": {
+    "service": "checkout",
+    "title": "Checkout order creation timeouts",
+    "severity": "sev2"
+  },
+  "metrics": {
+    "checkout": {
+      "error_rate": {
+        "baseline": 0.3,
+        "current": 5.1
+      },
+      "p99_latency_ms": {
+        "baseline": 240,
+        "current": 9100
+      }
+    },
+    "postgres-orders": {
+      "p99_latency_ms": {
+        "baseline": 8,
+        "current": 7400
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "checkout",
+      "level": "ERROR",
+      "message": "SQLException: Lock wait timeout exceeded; try restarting transaction",
+      "count": 380
+    },
+    {
+      "service": "postgres-orders",
+      "level": "ERROR",
+      "message": "ERROR: deadlock detected while updating orders",
+      "count": 44
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 9000,
+          "error": true,
+          "error_message": "lock wait timeout"
+        },
+        {
+          "service": "postgres-orders",
+          "operation": "UPDATE orders",
+          "duration_ms": 8900,
+          "error": true,
+          "error_message": "deadlock detected"
+        }
+      ]
+    }
+  ],
+  "deployments": [
+    {
+      "service": "checkout",
+      "version": "v5.2.0",
+      "previous_version": "v5.1.9",
+      "minutes_ago": 100,
+      "change_summary": "new address validation"
+    }
+  ],
+  "ground_truth": {
+    "service": "postgres-orders",
+    "category": "db_lock_contention"
+  }
+}

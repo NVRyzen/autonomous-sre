@@ -1,0 +1,330 @@
+{
+  "name": "stripe_rate_limited",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "Stripe proxy is throttled by the provider's rate limit after a retry storm.",
+  "alert": {
+    "service": "checkout",
+    "title": "Checkout payment errors",
+    "severity": "sev2"
+  },
+  "metrics": {
+    "checkout": {
+      "error_rate": {
+        "baseline": 0.3,
+        "current": 4.4
+      }
+    },
+    "payments": {
+      "error_rate": {
+        "baseline": 0.2,
+        "current": 11.0
+      },
+      "p99_latency_ms": {
+        "baseline": 150,
+        "current": 2600
+      }
+    },
+    "stripe-proxy": {
+      "error_rate": {
+        "baseline": 0.1,
+        "current": 38.0
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "payments",
+      "level": "ERROR",
+      "message": "charge failed after 3 retries: upstream error",
+      "count": 420
+    },
+    {
+      "service": "stripe-proxy",
+      "level": "ERROR",
+      "message": "upstream responded 429 Too Many Requests (rate limit exceeded)",
+      "count": 1300
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0006",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0007",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0008",
+      "spans": [
+        {
+          "service": "checkout",
+          "operation": "CreateOrder",
+          "duration_ms": 2700,
+          "error": true,
+          "error_message": "payment failed"
+        },
+        {
+          "service": "payments",
+          "operation": "Charge",
+          "duration_ms": 2600,
+          "error": true,
+          "error_message": "upstream error"
+        },
+        {
+          "service": "stripe-proxy",
+          "operation": "POST /v1/charges",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "429 Too Many Requests"
+        }
+      ]
+    }
+  ],
+  "deployments": [],
+  "ground_truth": {
+    "service": "stripe-proxy",
+    "category": "rate_limited"
+  }
+}

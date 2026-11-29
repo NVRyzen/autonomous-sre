@@ -1,0 +1,200 @@
+{
+  "name": "users_disk_full",
+  "topology": {
+    "api-gateway": [
+      "checkout",
+      "catalog",
+      "auth"
+    ],
+    "checkout": [
+      "payments",
+      "inventory",
+      "postgres-orders",
+      "redis-cart"
+    ],
+    "payments": [
+      "stripe-proxy",
+      "postgres-payments"
+    ],
+    "inventory": [
+      "postgres-inventory"
+    ],
+    "catalog": [
+      "search",
+      "redis-catalog"
+    ],
+    "auth": [
+      "postgres-users"
+    ],
+    "search": [
+      "elasticsearch-catalog"
+    ]
+  },
+  "description": "The users database volume fills up; writes fail.",
+  "alert": {
+    "service": "auth",
+    "title": "Signup failures",
+    "severity": "sev2"
+  },
+  "metrics": {
+    "auth": {
+      "error_rate": {
+        "baseline": 0.2,
+        "current": 12.0
+      }
+    },
+    "postgres-users": {
+      "disk_used_pct": {
+        "baseline": 60,
+        "current": 99.9
+      }
+    }
+  },
+  "logs": [
+    {
+      "service": "auth",
+      "level": "ERROR",
+      "message": "insert user failed: database error",
+      "count": 510
+    },
+    {
+      "service": "postgres-users",
+      "level": "ERROR",
+      "message": "could not extend file: No space left on device",
+      "count": 515
+    },
+    {
+      "service": "catalog",
+      "level": "ERROR",
+      "message": "image thumbnail not found for sku",
+      "count": 4
+    },
+    {
+      "service": "api-gateway",
+      "level": "WARN",
+      "message": "slow client detected",
+      "count": 30
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "t0000",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0001",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0002",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0003",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0004",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    },
+    {
+      "trace_id": "t0005",
+      "spans": [
+        {
+          "service": "auth",
+          "operation": "Signup",
+          "duration_ms": 40,
+          "error": true,
+          "error_message": "database error"
+        },
+        {
+          "service": "postgres-users",
+          "operation": "INSERT users",
+          "duration_ms": 30,
+          "error": true,
+          "error_message": "No space left on device"
+        }
+      ]
+    }
+  ],
+  "deployments": [],
+  "ground_truth": {
+    "service": "postgres-users",
+    "category": "disk_full"
+  }
+}
