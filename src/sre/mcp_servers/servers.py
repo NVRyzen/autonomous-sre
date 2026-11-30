@@ -7,7 +7,7 @@ Run one domain per process (stdio transport):
     python -m sre.mcp_servers.servers traces
     python -m sre.mcp_servers.servers deployments
 
-They can also be registered with any MCP-capable client (e.g. Claude Code / Claude Desktop).
+They can also be registered with any MCP-capable client.
 """
 
 from __future__ import annotations

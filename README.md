@@ -49,8 +49,8 @@ alert ──► │ triage  │──►├── trace agent ──────
 * `SRE_TOOL_TRANSPORT=direct`: agents call backends in-process.
 * `SRE_TOOL_TRANSPORT=mcp`: agents call the same tools through the MCP servers over stdio.
 
-The same servers can be registered with any MCP client, for example:
-`claude mcp add sre-traces -- .venv/bin/python -m sre.mcp_servers.servers traces`
+The same servers can be registered with any MCP client as stdio servers, for example:
+`.venv/bin/python -m sre.mcp_servers.servers traces`
 
 ### Backends
 * `SRE_BACKEND=simulated`: replays the incident fixtures in `evals/scenarios/`.
@@ -99,6 +99,18 @@ curl -s localhost:8000/incidents/<id>/report.md
 curl -s -X POST localhost:8000/incidents/<id>/actions/<action_id>/approve \
   -H 'content-type: application/json' -d '{"approver":"alice","role":"oncall"}'
 ```
+
+Run the app in Docker (the API serves the UI at http://localhost:8000):
+
+```bash
+docker compose --profile app up --build sre-api
+```
+
+### Deploy to Render (free)
+
+`render.yaml` defines a free Docker web service using simulated backends and dry-run
+remediation. In Render, choose **New → Blueprint**, select this repository and apply.
+On the free plan the service sleeps when idle, and in-memory incidents reset on restart.
 
 Full stack (Kafka, Qdrant, Prometheus, Elasticsearch, Jaeger, OTel collector):
 

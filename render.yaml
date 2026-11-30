@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: autonomous-sre
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: SRE_BACKEND
+        value: simulated
+      - key: SRE_RETRIEVER
+        value: memory
+      - key: SRE_TOOL_TRANSPORT
+        value: direct
+      - key: SRE_REMEDIATION_DRY_RUN
+        value: "true"
